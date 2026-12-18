@@ -242,7 +242,7 @@ export function HeroSection() {
             className="mb-3 flex flex-wrap items-center justify-center gap-3 opacity-0"
           >
             <span className="font-editorial text-[11px] font-medium tracking-[0.38em] text-[var(--gold-bright)] sm:text-xs">
-              SYSTEMS ARCHITECT · CLOUD &amp; FULL-STACK ENGINEER
+              FULL-STACK SOFTWARE ENGINEER · WEB, MOBILE &amp; CLOUD SYSTEMS
             </span>
           </div>
 

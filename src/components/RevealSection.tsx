@@ -25,73 +25,105 @@ interface SpecMeta {
 }
 
 const SPEC_METADATA: Record<string, SpecMeta> = {
-  cb_exp_0_0: {
-    id: "cb_exp_0_0",
-    goldKey: "01 · Cloud Infrastructure",
-    layerTag: "AWS EC2 · RDS MySQL · S3",
-    metricBadge: "99.9% Uptime",
+  cb_exp_doing_0: {
+    id: "cb_exp_doing_0",
+    goldKey: "01 · Payments & Webhooks",
+    layerTag: "TypeScript · Prisma · mTLS",
+    metricBadge: "HMAC-SHA256",
     proofSummary:
-      "Provisioned hardened EC2 compute clusters, RDS MySQL primary/replica persistence, and automated S3 backup snapshots for zero-data-loss durability.",
-    icon: Cloud,
-  },
-  cb_exp_0_1: {
-    id: "cb_exp_0_1",
-    goldKey: "02 · Client Engineering",
-    layerTag: "ReactJS · RESTful State",
-    metricBadge: "Client Performance",
-    proofSummary:
-      "Engineered responsive ReactJS interfaces wired to normalized REST endpoints, minimizing re-renders and optimizing perceived client latency.",
-    icon: Layers,
-  },
-  cb_exp_0_2: {
-    id: "cb_exp_0_2",
-    goldKey: "03 · Security & Access",
-    layerTag: "OAuth · Sanctum · AWS IAM",
-    metricBadge: "RBAC Hardened",
-    proofSummary:
-      "Enforced scoped token lifecycles via OAuth and Laravel Sanctum alongside least-privilege AWS IAM policies across buckets, databases, and runtime services.",
+      "Built multi-provider payment gateways, digital wallet/settlement ledgers, PKCS#12 mTLS transport, and two-step OTP confirmation flows.",
     icon: ShieldCheck,
   },
-  cb_exp_0_3: {
-    id: "cb_exp_0_3",
-    goldKey: "04 · Multi-System Fleet",
-    layerTag: "Full-Stack & Mobile",
-    metricBadge: "10+ Production Apps",
+  cb_exp_doing_1: {
+    id: "cb_exp_doing_1",
+    goldKey: "02 · Messaging & Anti-Abuse",
+    layerTag: "Redis · BullMQ · Turnstile",
+    metricBadge: "Multi-Channel Queue",
     proofSummary:
-      "Shipped and sustained over 10 interconnected production web and mobile applications across backend APIs, relational schemas, frontends, and mobile clients.",
+      "Orchestrated SMS, Email, and Web Push pipelines backed by BullMQ and WebSockets, hardening OTP signup endpoints with carrier-prefix validation and rate limits.",
     icon: Cpu,
   },
-  cb_exp_0_4: {
-    id: "cb_exp_0_4",
-    goldKey: "05 · Reliability & Ops",
-    layerTag: "Query Tuning · Monitoring",
+  cb_exp_doing_2: {
+    id: "cb_exp_doing_2",
+    goldKey: "03 · SaaS Portals & RTL UI",
+    layerTag: "Next.js · tRPC · CASL",
+    metricBadge: "Arabic RTL / LTR",
+    proofSummary:
+      "Delivered reusable React/TypeScript component libraries, multi-tenant commerce portals, fine-grained CASL RBAC, and Arabic-safe PDF report pipelines.",
+    icon: Layers,
+  },
+  cb_exp_doing_3: {
+    id: "cb_exp_doing_3",
+    goldKey: "04 · AWS & Linux VPS Ops",
+    layerTag: "EC2 · RDS · Docker · PM2",
     metricBadge: "Zero-Downtime Ops",
     proofSummary:
-      "Eliminated production bottlenecks through SQL execution plan tuning, rapid incident resolution, and disciplined deployment & telemetry workflows.",
+      "Provisioned and hardened AWS and Linux VPS servers with Nginx, Caddy, Docker, and PM2 reloads alongside automated backups, SSL/TLS, and security remediation.",
+    icon: Cloud,
+  },
+  cb_exp_yalla_0: {
+    id: "cb_exp_yalla_0",
+    goldKey: "01 · 3-App Flutter Fleet",
+    layerTag: "Flutter · Dart · Cross-Platform",
+    metricBadge: "iOS & Android",
+    proofSummary:
+      "Engineered Customer, Merchant, and Courier Driver Flutter apps covering dynamic catalogs, order acceptance dashboards, and turn-by-turn delivery flows.",
+    icon: Smartphone,
+  },
+  cb_exp_yalla_1: {
+    id: "cb_exp_yalla_1",
+    goldKey: "02 · Live GPS & Webhooks",
+    layerTag: "Google Maps · WebSockets · Laravel",
+    metricBadge: "Real-Time Telemetry",
+    proofSummary:
+      "Delivered live vehicle tracking dispatch dashboards and modular PHP Laravel webhook integrations with regional e-commerce and last-mile courier APIs.",
     icon: Database,
   },
-  cb_exp_0_5: {
-    id: "cb_exp_0_5",
-    goldKey: "06 · Delivery Pipelines",
-    layerTag: "Reusable APIs · iOS & Android",
-    metricBadge: "End-to-End CI/CD",
+  cb_exp_yalla_2: {
+    id: "cb_exp_yalla_2",
+    goldKey: "03 · Cloud & Store Releases",
+    layerTag: "Laravel · AWS S3/RDS · Store Connect",
+    metricBadge: "Play & App Store",
     proofSummary:
-      "Standardized reusable API contracts, third-party service integrations, and automated build/release pipelines for Google Play and Apple App Store.",
-    icon: Smartphone,
+      "Built Laravel REST APIs, Arabic A6 PDF waybills, and AWS S3/RDS pipelines while managing releases and compliance on Google Play and Apple App Store Connect.",
+    icon: Cloud,
   },
 };
 
 export function RevealSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [selectedBulletId, setSelectedBulletId] = useState<string>("cb_exp_0_0");
+  const [selectedExpId, setSelectedExpId] = useState<string>(
+    careerData.experience[0]?.id ?? "exp_doing_platform",
+  );
+  const exp =
+    careerData.experience.find((e) => e.id === selectedExpId) ??
+    careerData.experience[0];
+
+  const [selectedBulletId, setSelectedBulletId] = useState<string>(
+    exp.bullets[0]?.id ?? "cb_exp_doing_0",
+  );
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
-    cb_exp_0_0: true,
+    cb_exp_doing_0: true,
   });
 
-  const exp = careerData.experience[0];
-  const activeMeta = SPEC_METADATA[selectedBulletId] ?? SPEC_METADATA.cb_exp_0_0;
+  const activeMeta =
+    SPEC_METADATA[selectedBulletId] ??
+    SPEC_METADATA[exp.bullets[0]?.id] ??
+    SPEC_METADATA.cb_exp_doing_0;
   const activeBullet =
     exp.bullets.find((b) => b.id === selectedBulletId) ?? exp.bullets[0];
+
+  const handleSelectExperience = (expId: string) => {
+    const nextExp =
+      careerData.experience.find((e) => e.id === expId) ??
+      careerData.experience[0];
+    setSelectedExpId(nextExp.id);
+    const firstId = nextExp.bullets[0]?.id;
+    if (firstId) {
+      setSelectedBulletId(firstId);
+      setExpandedIds({ [firstId]: true });
+    }
+  };
 
   const toggleExpand = (id: string) => {
     setSelectedBulletId(id);
@@ -163,6 +195,28 @@ export function RevealSection() {
           <p className="mt-3 font-mono text-xs tracking-[0.18em] text-[var(--ink-soft)] uppercase sm:text-sm">
             {exp.role} · {exp.period}
           </p>
+
+          {/* Experience Role Switcher */}
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            {careerData.experience.map((item) => {
+              const isCurrentTab = item.id === exp.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleSelectExperience(item.id)}
+                  className={[
+                    "rounded-full border px-4 py-2 font-mono text-xs tracking-[0.14em] uppercase transition-all duration-300",
+                    isCurrentTab
+                      ? "border-[var(--gold)] bg-[rgba(194,151,74,0.16)] text-[var(--gold-bright)] shadow-[0_10px_28px_-14px_rgba(194,151,74,0.6)]"
+                      : "border-[var(--line)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--gold)]/60 hover:text-[var(--ink)]",
+                  ].join(" ")}
+                >
+                  {item.company} · {item.period}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Split Editorial Layout */}

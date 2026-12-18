@@ -115,7 +115,7 @@ export function ProjectsSection() {
         </div>
 
         {/* Luxury Editorial Case Study Cards */}
-        <div className="grid grid-cols-1 gap-7 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
           {careerData.projects.map((project) => (
             <article
               key={project.id}

@@ -247,8 +247,9 @@ export function CtaSection() {
             </h2>
 
             <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[var(--ink-soft)] sm:text-base">
-              Partner on high-availability AWS infrastructure, sub-80ms search &amp;
-              data pipelines, or end-to-end production web and mobile platforms.
+              Partner on high-availability AWS &amp; Linux VPS infrastructure,
+              scalable web &amp; AI platforms, or cross-platform Flutter mobile
+              ecosystems.
             </p>
 
             {/* Primary Direct Channels */}
